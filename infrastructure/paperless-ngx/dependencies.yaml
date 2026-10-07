@@ -196,7 +196,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
       - name: tika
-        image: apache/tika:latest-full
+        image: apache/tika@sha256:21d8052de04e491ccf66e8680ade4da6f3d453a56d59f740b4167e54167219b7
         imagePullPolicy: IfNotPresent
         
         ports:

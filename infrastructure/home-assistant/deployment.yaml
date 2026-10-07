@@ -17,7 +17,7 @@ spec:
         kubernetes.io/hostname: dell-192-168-1-7
       containers:
       - name: home-assistant
-        image: ghcr.io/home-assistant/home-assistant:latest
+        image: ghcr.io/home-assistant/home-assistant@sha256:1b64d38f38d922bf9d59336451fd6453e1d614f934456af4ee3d2a51061be3a4
         securityContext:
           privileged: true
         ports:

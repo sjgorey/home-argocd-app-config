@@ -21,7 +21,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
       - name: vaultwarden
-        image: vaultwarden/server:latest
+        image: vaultwarden/server@sha256:efb3cde962015fcc036b2ea625242248611943b27212ebf4392841fb30fad055
         ports:
         - containerPort: 80
         env:

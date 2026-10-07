@@ -18,7 +18,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
         - name: neodash
-          image: neo4jlabs/neodash:latest
+          image: neo4jlabs/neodash@sha256:04ead957355d11b3c3687465a7ae4622df24a0c3f8266bbd4f0fdfaab5be09ad
           ports:
             - containerPort: 5005
               name: web

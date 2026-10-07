@@ -14,9 +14,11 @@ SSH_USER="${3:-$(whoami)}"
 KUBECTL="${KUBECTL:-kubectl}"
 
 LONGHORN_NS="longhorn-system"
-REPLICA_WAIT_SECS="${REPLICA_WAIT_SECS:-900}"
-DRAIN_TIMEOUT="${DRAIN_TIMEOUT:-15m}"
-READY_WAIT_SECS="${READY_WAIT_SECS:-600}"
+# Large volumes (e.g. 50Gi Prometheus) can take well over 15m to rebuild
+# before Longhorn will drop the replica being evicted.
+REPLICA_WAIT_SECS="${REPLICA_WAIT_SECS:-7200}"
+DRAIN_TIMEOUT="${DRAIN_TIMEOUT:-30m}"
+READY_WAIT_SECS="${READY_WAIT_SECS:-900}"
 
 [[ -z "$NODE_NAME" || -z "$NODE_IP" ]] && {
   echo "Usage: $0 <node-name> <node-ip> [ssh-user]"
@@ -50,6 +52,28 @@ running_replica_count() {
           | select(.spec.nodeID == $node)
           | select((.status.currentState // "") == "running")
         ] | length'
+}
+
+running_replica_volumes() {
+  "$KUBECTL" -n "$LONGHORN_NS" get replicas.longhorn.io -o json \
+    | jq -r --arg node "$NODE_NAME" '
+        [.items[]
+          | select(.spec.nodeID == $node)
+          | select((.status.currentState // "") == "running")
+          | .spec.volumeName
+        ] | unique | join(",")'
+}
+
+rebuild_progress_summary() {
+  "$KUBECTL" -n "$LONGHORN_NS" get engines.longhorn.io -o json \
+    | jq -r '
+        [.items[]
+          | . as $eng
+          | (.status.rebuildStatus // {})
+          | to_entries[]
+          | select(.value.isRebuilding == true)
+          | "\($eng.spec.volumeName // $eng.metadata.name)=\(.value.progress)%"
+        ] | if length == 0 then "none" else join(" ") end'
 }
 
 evictable_pod_count() {
@@ -175,10 +199,13 @@ if [[ "$HAS_LONGHORN" -eq 1 ]]; then
     fi
     if (( SECONDS >= deadline )); then
       echo "Timed out waiting for Longhorn replicas to evacuate ($count still running)."
+      echo "  Remaining volumes: $(running_replica_volumes)"
+      echo "  Rebuild progress: $(rebuild_progress_summary)"
+      echo "  Increase REPLICA_WAIT_SECS and re-run, or wait for rebuilds to finish first."
       exit 1
     fi
-    echo "  Still waiting for $count running replica(s)... ($(date +%T))"
-    sleep 10
+    echo "  Still waiting for $count running replica(s)... rebuild=$(rebuild_progress_summary) ($(date +%T))"
+    sleep 20
   done
 
   echo "Opening Longhorn instance-manager PDBs so drain can proceed..."

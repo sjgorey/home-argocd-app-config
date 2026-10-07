@@ -40,7 +40,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
         - name: cloudbeaver
-          image: dbeaver/cloudbeaver:latest
+          image: dbeaver/cloudbeaver@sha256:7298c59289e9519d8913083c85f3ceb475aa12db0f58e87b6491445a9b298d2c
           ports:
             - containerPort: 8978
           resources:

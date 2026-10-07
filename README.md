@@ -32,6 +32,12 @@ Information on running k3s and ArgoCD on home cluster
 
 See https://k3s.io/ for official documentation.
 
+### Automated Upgrades (Manual Deployment)
+
+See [System Upgrade Controller](infrastructure/system-upgrade/README.md) for
+the pinned controller installation, opt-in server upgrade Plan, backup
+requirements, and staged upgrade path. This setup does not enable ArgoCD.
+
 ### Initial Setup (Single Node - Legacy)
 
 **Note**: For HA setup, see [HA Migration Guide](docs/K3S-HA-MIGRATION-PLAN.md)

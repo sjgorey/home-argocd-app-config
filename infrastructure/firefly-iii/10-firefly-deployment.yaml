@@ -24,7 +24,7 @@ spec:
         fsGroup: 33          # <-- THIS IS CRITICAL for mounted volumes
       containers:
         - name: firefly
-          image: fireflyiii/core:latest
+          image: fireflyiii/core@sha256:2f5e2595bc1ac06276032d6fc89febb4ecfd3f73fa0630e7a97693bb98bde431
           envFrom:
             - configMapRef:
                 name: firefly-config

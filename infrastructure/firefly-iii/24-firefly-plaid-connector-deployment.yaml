@@ -23,7 +23,7 @@ spec:
         fsGroup: 1000
       containers:
         - name: firefly-plaid-connector
-          image: ghcr.io/dvankley/firefly-plaid-connector-2:latest
+          image: ghcr.io/dvankley/firefly-plaid-connector-2@sha256:9ce56d0bb558740f66fd604ed5333ccd2511cf7db41d0769d2abdd37c63cc87c
           env:
             - name: SPRING_CONFIG_LOCATION
               value: "/opt/fpc-config/application.yml"

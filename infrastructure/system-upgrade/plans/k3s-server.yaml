@@ -1,0 +1,28 @@
+apiVersion: upgrade.cattle.io/v1
+kind: Plan
+metadata:
+  name: k3s-server
+  namespace: system-upgrade
+spec:
+  concurrency: 1
+  exclusive: true
+  version: v1.36.5+k3s1
+  jobActiveDeadlineSecs: 1800
+  postCompleteDelay: 5m
+  nodeSelector:
+    matchLabels:
+      kubernetes.io/os: linux
+      upgrade.homelab/approved: "true"
+    matchExpressions:
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+  serviceAccountName: system-upgrade
+  cordon: true
+  drain:
+    ignoreDaemonSets: true
+    deleteEmptydirData: true
+    force: false
+    disableEviction: false
+    timeout: 15m
+  upgrade:
+    image: rancher/k3s-upgrade

@@ -17,7 +17,7 @@ spec:
         kubernetes.io/arch: amd64
       containers:
         - name: registry-ui
-          image: joxit/docker-registry-ui:latest
+          image: joxit/docker-registry-ui@sha256:bb5956a6b378706f1c3a92c947d0a0c606e280460cd9e37c0198caf46399c839
           env:
             - name: REGISTRY_URL
               value: "http://registry.example.com"

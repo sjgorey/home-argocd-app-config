@@ -27,7 +27,7 @@ spec:
       # Init container to run migrations and create superuser
       initContainers:
       - name: paperless-init
-        image: ghcr.io/paperless-ngx/paperless-ngx:latest
+        image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0
         imagePullPolicy: IfNotPresent
         
         command:
@@ -100,7 +100,7 @@ spec:
       
       containers:
       - name: paperless-ngx
-        image: ghcr.io/paperless-ngx/paperless-ngx:latest
+        image: ghcr.io/paperless-ngx/paperless-ngx:3.3.0
         imagePullPolicy: IfNotPresent
         ports:
         - name: http
