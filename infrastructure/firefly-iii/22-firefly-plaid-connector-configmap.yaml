@@ -90,27 +90,27 @@ data:
         # 001-PRIMARY SHARE ACCOUNT
         - fireflyAccountId: 4
           plaidItemAccessToken: ${PLAID_ACCESS_TOKEN_TCFCU}
-          plaidAccountId: QLo5BZwP7msbOYX0R0gRSv4vXo7XPnCzkQ3vm
+          plaidAccountId: EgggZwwD6rcqrVebE60PSQ9PdxeKomCdKmkYn
         # 20-IRA SHARES-REG
         - fireflyAccountId: 5
           plaidItemAccessToken: ${PLAID_ACCESS_TOKEN_TCFCU}
-          plaidAccountId: RDojb56qK9uq4Ywn8ng8saqaQxoQZmT486J0z
+          plaidAccountId: MYYYQ33kymSVPEXD6ynmCZmkNV6MBDH0AZe10
         # 063-ALL PURPOSE/SPECIAL CB
         - fireflyAccountId: 6
           plaidItemAccessToken: ${PLAID_ACCESS_TOKEN_TCFCU}
-          plaidAccountId: OwoQBJ5D4minrYVyAyeAcPgPCgPpEopO3HVM7Lq7
+          plaidAccountId: 9000LZZRg1ub5d3DnkmViBEmpzeLAoH6NeD7X
         # 2409-REWARDS CHECKING
         - fireflyAccountId: 7
           plaidItemAccessToken: ${PLAID_ACCESS_TOKEN_TCFCU}
-          plaidAccountId: VB5OM7yKx9SdxEbg5gz5s0j0YVqYMEHXQ0Zmv
+          plaidAccountId: 7AAAwJJMoLIOq5kJPyj0TLQ9V10aenU8KVjPO
         # 631-ALL PURPOSE/SPECIAL CB
         - fireflyAccountId: 8
           plaidItemAccessToken: ${PLAID_ACCESS_TOKEN_TCFCU}
-          plaidAccountId: MXEZPar6bOTJnxK1B1gBf3p3k8xkKOu5QA4bJ
+          plaidAccountId: VVVV144JawsyAevYnaxmSN7YR4wXbOUn01wqr
         # Capital One CC
         - fireflyAccountId: 1
           plaidItemAccessToken: ${PLAID_ACCESS_TOKEN_CAPITALONE}
-          plaidAccountId: Ezr4B9OaKEUv0RRebpgghvBPen7Xb8CdENNbj
+          plaidAccountId: PVqQ9OPQEzS8MJrLDgXZU53yVzPYe7F10qOKx
       product:
         name: Firefly Plaid Connector 2
     logging:
